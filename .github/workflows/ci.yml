@@ -45,3 +45,8 @@ jobs:
 
       - name: Terraform validate
         run: cd infra && terraform validate
+
+      - name: IaC security scan (checkov)
+        run: |
+          pip install checkov
+          checkov -d infra --framework terraform

@@ -26,7 +26,19 @@ resource "google_compute_security_policy" "opendata_armor_policy" {
     }
   }
 
-  # Rule 2: Block known malicious scanner user-agents
+  # Rule 2: Block Log4j2 exploitation attempts (CVE-2021-44228 / Log4Shell) (CKV_GCP_73)
+  rule {
+    action   = "deny(403)"
+    priority = 1500
+    match {
+      expr {
+        expression = "evaluatePreconfiguredExpr('cve-canary')"
+      }
+    }
+    description = "Block Log4j2 (Log4Shell) exploitation attempts - CVE-2021-44228"
+  }
+
+  # Rule 3: Block known malicious scanner user-agents
   rule {
     action   = "deny(403)"
     priority = 2000
@@ -38,7 +50,7 @@ resource "google_compute_security_policy" "opendata_armor_policy" {
     description = "Block known vulnerability scanners and attack tools"
   }
 
-  # Default rule: Allow all other traffic
+  # Default rule (required): Allow all other traffic
   rule {
     action   = "allow"
     priority = 2147483647
