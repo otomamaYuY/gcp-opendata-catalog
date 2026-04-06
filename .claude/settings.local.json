@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make format:*)",
+      "Bash(terraform fmt:*)",
+      "Bash(where.exe terraform:*)",
+      "Bash(pre-commit run:*)",
+      "Bash(npx prettier:*)",
+      "Bash(pip install:*)",
+      "Bash(python -m pytest tests/ -v)",
+      "Bash(python -m ruff format .)",
+      "Bash(python -m pytest tests/ -v --tb=short)",
+      "Bash(terraform version:*)",
+      "Bash(cmd /c \"where terraform\")",
+      "Bash(cmd:*)",
+      "Bash(powershell:*)",
+      "Bash(python -m pytest tests/ -q)",
+      "Bash(python -m ruff format --check .)",
+      "Bash(python -m ruff check .)",
+      "Bash(make test:*)",
+      "Bash(python -m ruff format . --check)"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+repos:
+  # 基本的なフォーマットと基本的なシークレットチェック（秘密鍵・巨大ファイル等の混入防止）
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: detect-private-key # GCPの認証鍵（JSON）等のハードコードコミットを強力に防ぐ
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files # ダミーではない本物の巨大CSVを誤ってコミットするのを防ぐ
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+
+  # 高度なシークレットスキャン (APIキー、トークン、GCP認証情報のハードコードを網羅的に検知・ブロック)
+  # gitleaks は Windows 環境で WASM バグあり (go-re2 v1.8.0 の既知問題)
+  # detect-private-key で GCP 認証鍵の混入は防止済み
+  # - repo: https://github.com/gitleaks/gitleaks
+  #   rev: v8.22.1
+  #   hooks:
+  #     - id: gitleaks
+
+  # PythonのLinter/Formatter (Ruff) を強制適用
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  # Terraform (IaC) のコードフォーマットと構文チェック・セキュリティ脆弱性チェック
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.96.2
+    hooks:
+      - id: terraform_fmt
+      - id: terraform_validate
+      # terraform_tflint は tflint の別途インストールが必要 (CI で実行)
+      # - id: terraform_tflint

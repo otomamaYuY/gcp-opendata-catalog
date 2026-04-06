@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="大容量CSVなどのオープンデータを高速・安全に配信するデータカタログポータル"
+    />
+    <title>オープンデータカタログ</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="site-header" role="banner">
+      <h1>オープンデータカタログ</h1>
+      <p>公共データの検索・ダウンロード専用ポータル</p>
+    </header>
+
+    <main class="container" id="main-content">
+      <!-- Search Form -->
+      <section class="search-section" aria-label="データセット検索">
+        <h2>データセットを検索</h2>
+        <form
+          class="search-form"
+          method="get"
+          action="/"
+          role="search"
+          aria-label="データセット絞り込みフォーム"
+        >
+          <div class="form-group">
+            <label for="q">キーワード</label>
+            <input
+              type="text"
+              id="q"
+              name="q"
+              placeholder="例: 人口, 気象, 財政..."
+              value="{{ q or '' }}"
+              aria-label="キーワード検索"
+            />
+          </div>
+          <div class="form-group">
+            <label for="tags">タグ</label>
+            <input
+              type="text"
+              id="tags"
+              name="tags"
+              placeholder="例: 統計"
+              value="{{ tags[0] if tags else '' }}"
+              style="width: 10rem"
+              aria-label="タグで絞り込み"
+            />
+          </div>
+          <div class="form-group">
+            <label for="format">形式</label>
+            <select id="format" name="format" aria-label="ファイル形式で絞り込み">
+              <option value="">すべて</option>
+              <option value="csv" {% if format == 'csv' %}selected{% endif %}>CSV</option>
+              <option value="xlsx" {% if format == 'xlsx' %}selected{% endif %}>Excel (XLSX)</option>
+              <option value="json" {% if format == 'json' %}selected{% endif %}>JSON</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-search">検索</button>
+        </form>
+      </section>
+
+      <!-- Results -->
+      <section aria-label="検索結果">
+        <p class="results-summary">
+          <strong>{{ datasets | length }}</strong> 件のデータセットが見つかりました
+        </p>
+
+        {% if datasets %}
+        <div class="dataset-grid" role="list">
+          {% for ds in datasets %}
+          <article class="dataset-card" role="listitem" aria-label="{{ ds.title }}">
+            <span class="card-format-badge" aria-label="ファイル形式: {{ ds.format }}">
+              {{ ds.format | upper }}
+            </span>
+
+            <h3 class="card-title">{{ ds.title }}</h3>
+            <p class="card-description">{{ ds.description }}</p>
+
+            <div class="card-tags" aria-label="タグ">
+              {% for tag in ds.tags %}
+              <span class="tag">{{ tag }}</span>
+              {% endfor %}
+            </div>
+
+            <dl class="card-meta">
+              <div>
+                <dt class="sr-only">ファイルサイズ</dt>
+                <dd>{{ ds.file_size_mb }} MB</dd>
+              </div>
+              <div>
+                <dt class="sr-only">更新日</dt>
+                <dd>更新: {{ ds.updated_at }}</dd>
+              </div>
+            </dl>
+
+            <div class="card-actions">
+              <a
+                href="{{ ds.download_url }}"
+                class="btn-download"
+                download
+                aria-label="{{ ds.title }} をダウンロード"
+              >
+                ダウンロード
+              </a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state" role="status" aria-live="polite">
+          <p>該当するデータセットが見つかりませんでした。</p>
+          <p>検索条件を変えてお試しください。</p>
+        </div>
+        {% endif %}
+      </section>
+
+      <p class="api-hint">
+        システム連携用の <a href="/docs" target="_blank" rel="noopener">API ドキュメント (Swagger UI)</a> も公開しています。
+      </p>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <p>&copy; Open Data Catalog — OSS Template</p>
+    </footer>
+  </body>
+</html>

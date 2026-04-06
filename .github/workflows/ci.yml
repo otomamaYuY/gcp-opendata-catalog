@@ -1,0 +1,47 @@
+name: CI/CD Harness
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: cd app && pip install -r requirements-dev.txt
+
+      - name: Format check (ruff)
+        run: cd app && python -m ruff format --check .
+
+      - name: Lint check (ruff)
+        run: cd app && python -m ruff check .
+
+      - name: Run tests
+        run: cd app && python -m pytest tests/ -v
+
+  terraform-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform format check
+        run: cd infra && terraform fmt -check -recursive
+
+      - name: Terraform init (no backend)
+        run: cd infra && terraform init -backend=false
+
+      - name: Terraform validate
+        run: cd infra && terraform validate

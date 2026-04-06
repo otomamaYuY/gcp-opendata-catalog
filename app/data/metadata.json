@@ -1,0 +1,79 @@
+[
+  {
+    "id": "dataset-001",
+    "title": "人口統計データ 2024年度",
+    "description": "都道府県・市区町村別の人口・世帯数に関する年次統計データ。国勢調査をベースとした推計値を含む。",
+    "tags": ["人口", "統計", "都道府県", "市区町村"],
+    "format": "csv",
+    "file_name": "population_2024.csv",
+    "file_size_mb": 12.5,
+    "updated_at": "2024-12-01",
+    "download_url": "https://storage.googleapis.com/YOUR_BUCKET/population_2024.csv"
+  },
+  {
+    "id": "dataset-002",
+    "title": "気象観測データ 2023年",
+    "description": "全国アメダス観測所における気温・降水量・風速・日照時間の時間別記録。約1,300地点分のデータを含む。",
+    "tags": ["気象", "気温", "環境", "観測"],
+    "format": "csv",
+    "file_name": "weather_2023.csv",
+    "file_size_mb": 45.0,
+    "updated_at": "2024-03-15",
+    "download_url": "https://storage.googleapis.com/YOUR_BUCKET/weather_2023.csv"
+  },
+  {
+    "id": "dataset-003",
+    "title": "予算執行状況レポート 2024年度",
+    "description": "各省庁の予算執行状況および決算見込み額に関する四半期報告。歳入・歳出の詳細内訳を含む。",
+    "tags": ["財政", "統計", "行政", "予算"],
+    "format": "xlsx",
+    "file_name": "budget_report_2024.xlsx",
+    "file_size_mb": 3.2,
+    "updated_at": "2024-11-01",
+    "download_url": "https://storage.googleapis.com/YOUR_BUCKET/budget_report_2024.xlsx"
+  },
+  {
+    "id": "dataset-004",
+    "title": "交通事故統計データ 2023年",
+    "description": "全国の交通事故発生件数・死傷者数・原因別・時間帯別・道路種別の集計データ。",
+    "tags": ["交通", "安全", "統計", "事故"],
+    "format": "csv",
+    "file_name": "traffic_accidents_2023.csv",
+    "file_size_mb": 8.7,
+    "updated_at": "2024-06-30",
+    "download_url": "https://storage.googleapis.com/YOUR_BUCKET/traffic_accidents_2023.csv"
+  },
+  {
+    "id": "dataset-005",
+    "title": "土地利用現況調査データ",
+    "description": "国土交通省による全国の土地利用状況調査結果。農地・宅地・森林・水面等の面積を地域別に集計。",
+    "tags": ["土地", "環境", "国土", "地理"],
+    "format": "csv",
+    "file_name": "land_use_survey.csv",
+    "file_size_mb": 22.1,
+    "updated_at": "2024-09-01",
+    "download_url": "https://storage.googleapis.com/YOUR_BUCKET/land_use_survey.csv"
+  },
+  {
+    "id": "dataset-006",
+    "title": "医療施設調査 2023年度",
+    "description": "病院・診療所・歯科診療所・助産所の施設数・病床数・従事者数に関する全国調査データ。",
+    "tags": ["医療", "統計", "施設", "人口"],
+    "format": "xlsx",
+    "file_name": "medical_facilities_2023.xlsx",
+    "file_size_mb": 5.4,
+    "updated_at": "2024-08-15",
+    "download_url": "https://storage.googleapis.com/YOUR_BUCKET/medical_facilities_2023.xlsx"
+  },
+  {
+    "id": "dataset-007",
+    "title": "エネルギー消費統計 2022年度",
+    "description": "産業部門・民生部門・運輸部門別の一次エネルギー消費量および電力消費量の年次データ。",
+    "tags": ["エネルギー", "環境", "統計", "CO2"],
+    "format": "json",
+    "file_name": "energy_consumption_2022.json",
+    "file_size_mb": 1.8,
+    "updated_at": "2024-01-20",
+    "download_url": "https://storage.googleapis.com/YOUR_BUCKET/energy_consumption_2022.json"
+  }
+]
