@@ -66,3 +66,4 @@ Sub-agents inherit all CLAUDE.md rules automatically.
 ## Sub-directory Guides
 - `app/CLAUDE.md` — FastAPI app conventions, test rules
 - `infra/CLAUDE.md` — Terraform ops, threat response playbook, GCP resource reference
+- `docs/CLAUDE.md` — Product documentation conventions, update protocol

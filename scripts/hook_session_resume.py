@@ -5,8 +5,10 @@ Stop hook: session handoff reminder and specs/todo.md timestamp update.
 Outputs reminders to stderr and updates the last-session timestamp
 in specs/todo.md Session Handoff section.
 """
+
 import json
 import re
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -63,7 +65,7 @@ def main() -> int:
         content += HANDOFF_TEMPLATE.format(date=today)
         TODO_PATH.write_text(content, encoding="utf-8")
         print(
-            f"[SessionHandoff] Added Session Handoff section to specs/todo.md",
+            "[SessionHandoff] Added Session Handoff section to specs/todo.md",
             file=sys.stderr,
         )
     else:
@@ -85,7 +87,51 @@ def main() -> int:
             file=sys.stderr,
         )
 
+    # DocsSync: check for code changes without docs updates
+    _check_docs_sync()
+
     return 0
+
+
+def _check_docs_sync() -> None:
+    """Warn if code files were changed but no docs/ files were updated."""
+    try:
+        sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+        from parse_doc_index import docs_for_file, load_trigger_map
+
+        result = subprocess.run(
+            ["git", "diff", "--name-only", "HEAD"],
+            capture_output=True,
+            text=True,
+            cwd=PROJECT_ROOT,
+        )
+        changed_files = result.stdout.strip().splitlines()
+        if not changed_files:
+            return
+
+        trigger_map = load_trigger_map()
+        docs_changed = {f for f in changed_files if f.startswith("docs/")}
+
+        stale_docs: set[str] = set()
+        for f in changed_files:
+            for doc in docs_for_file(f, trigger_map):
+                doc_file = f"docs/{doc}.md"
+                if doc_file not in docs_changed:
+                    stale_docs.add(doc)
+
+        if stale_docs:
+            print(
+                f"\n[DocsSync] WARNING: {len(stale_docs)} document(s) may be stale:",
+                file=sys.stderr,
+            )
+            for doc in sorted(stale_docs):
+                print(f"  → docs/{doc}.md", file=sys.stderr)
+            print(
+                "[DocsSync] Run /sync-docs skill before ending the session.",
+                file=sys.stderr,
+            )
+    except Exception:
+        pass  # Never block session end due to docs check failure
 
 
 if __name__ == "__main__":

@@ -5,12 +5,24 @@ PostToolUse hook: auto-run pytest after editing app source files.
 Triggers on Edit tool use for app/**/*.py files (excluding test files).
 Always exits 0 (advisory only — PostToolUse cannot block).
 """
+
 import json
 import subprocess
 import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).parent.parent
+
+
+# Lazy import to avoid slowing down every hook invocation
+def _get_trigger_map() -> dict:
+    try:
+        sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+        from parse_doc_index import docs_for_file, load_trigger_map
+
+        return load_trigger_map(), docs_for_file
+    except Exception:
+        return {}, lambda *_: []
 
 
 def should_run_tests(file_path: str) -> bool:
@@ -45,9 +57,12 @@ def main() -> int:
     result = subprocess.run(
         [
             sys.executable,
-            "-m", "pytest",
+            "-m",
+            "pytest",
             "tests/",
-            "-q", "--tb=line", "--no-header",
+            "-q",
+            "--tb=line",
+            "--no-header",
         ],
         cwd=PROJECT_ROOT / "app",
         capture_output=True,
@@ -58,13 +73,25 @@ def main() -> int:
     if result.returncode == 0:
         # Extract summary line (last non-empty line)
         summary = next(
-            (l for l in reversed(result.stdout.splitlines()) if l.strip()), "passed"
+            (line for line in reversed(result.stdout.splitlines()) if line.strip()),
+            "passed",
         )
         print(f"[AutoTest] {summary}", file=sys.stderr)
     else:
         print("[AutoTest] FAILED — fix before committing:", file=sys.stderr)
         for line in result.stdout.splitlines()[-10:]:
             print(f"  {line}", file=sys.stderr)
+
+    # DocsSync: notify which documents may need updating
+    trigger_map, docs_for_file_fn = _get_trigger_map()
+    if trigger_map:
+        affected_docs = docs_for_file_fn(file_path, trigger_map)
+        if affected_docs:
+            print(
+                f"[DocsSync] {file_path.split('/')[-1]} changed"
+                f" → consider updating: {', '.join(affected_docs)}",
+                file=sys.stderr,
+            )
 
     return 0
 

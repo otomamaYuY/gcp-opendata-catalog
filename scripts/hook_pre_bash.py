@@ -5,6 +5,7 @@ PreToolUse hook: block dangerous Bash commands.
 Exit code 2 = BLOCK the tool call.
 Exit code 0 = ALLOW (echo stdin to stdout).
 """
+
 import json
 import re
 import sys
@@ -40,8 +41,7 @@ def main() -> int:
     for rule_name, pattern, message in BLOCK_RULES:
         if pattern.search(command):
             print(
-                f"\n[BLOCKED] {rule_name}\n{message}\n"
-                f"Command: {command!r}",
+                f"\n[BLOCKED] {rule_name}\n{message}\n" f"Command: {command!r}",
                 file=sys.stderr,
             )
             return 2

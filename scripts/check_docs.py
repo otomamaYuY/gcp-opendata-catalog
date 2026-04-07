@@ -23,9 +23,16 @@ SOURCE_EXTENSIONS = {".py", ".tf"}
 DOC_FILES = {
     "specs/todo.md",
     "README.md",
+    "CLAUDE.md",
     "app/CLAUDE.md",
     "infra/CLAUDE.md",
-    "CLAUDE.md",
+    "docs/index.md",
+    "docs/requirements.md",
+    "docs/architecture.md",
+    "docs/api-spec.md",
+    "docs/data-schema.md",
+    "docs/security.md",
+    "docs/operations.md",
 }
 
 
