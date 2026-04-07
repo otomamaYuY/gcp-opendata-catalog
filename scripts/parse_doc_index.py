@@ -11,6 +11,7 @@ The table must be wrapped in HTML comments:
   ...
   <!-- TRIGGER_MAP_END -->
 """
+
 import re
 from pathlib import Path
 

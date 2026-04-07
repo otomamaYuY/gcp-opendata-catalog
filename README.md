@@ -123,12 +123,13 @@ rule {
 ```
 .
 ├── infra/
-│   ├── main.tf          # Provider + variables
-│   ├── storage.tf       # GCS bucket
-│   ├── security.tf      # Cloud Armor ← 脅威対応時はここを編集
-│   ├── compute.tf       # Cloud Run + IAM
-│   ├── networking.tf    # LB + CDN + HTTPS
-│   └── outputs.tf       # Terraform outputs
+│   ├── main.tf                    # Provider + variables
+│   ├── storage.tf                 # GCS bucket
+│   ├── security.tf                # Cloud Armor ← 脅威対応時はここを編集
+│   ├── compute.tf                 # Cloud Run + IAM
+│   ├── networking.tf              # LB + CDN + HTTPS
+│   ├── outputs.tf                 # Terraform outputs
+│   └── terraform.tfvars.example  # 設定値テンプレート (コピーして利用)
 ├── app/
 │   ├── main.py          # FastAPI エントリポイント
 │   ├── services/        # 純粋関数の検索ロジック
@@ -137,8 +138,10 @@ rule {
 │   ├── static/          # CSS
 │   ├── data/            # metadata.json (データセット定義)
 │   └── tests/           # pytest (30 tests)
-├── specs/               # 仕様・計画・進捗 (SDD)
-├── .claude/             # Claude Code 設定
+├── docs/                # プロダクトドキュメント (要件/設計/API/運用)
+├── specs/               # AI 向け仕様・計画・進捗 (SDD)
+├── scripts/             # Claude Code フックスクリプト
+├── .claude/             # Claude Code 設定・スキル定義
 ├── .github/workflows/   # CI/CD (GitHub Actions)
 ├── .pre-commit-config.yaml
 └── Makefile

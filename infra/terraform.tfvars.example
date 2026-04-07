@@ -1,0 +1,24 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is git-ignored and must never be committed.
+#
+# Usage:
+#   cp infra/terraform.tfvars.example infra/terraform.tfvars
+#   # Edit terraform.tfvars with your values
+#   make deploy-all
+
+# GCP project ID (required)
+project_id = "your-gcp-project-id"
+
+# GCP region for Cloud Run and GCS (default: asia-northeast1)
+region = "asia-northeast1"
+
+# Container image URI for Cloud Run (required for deploy-app)
+# Build and push your image first:
+#   gcloud builds submit app/ --tag asia-northeast1-docker.pkg.dev/PROJECT_ID/REPO/opendata-catalog:latest
+app_image = "asia-northeast1-docker.pkg.dev/your-gcp-project-id/your-repo/opendata-catalog:latest"
+
+# Custom domain for HTTPS (optional — leave empty for HTTP only)
+# When set, a managed SSL certificate is provisioned automatically.
+# Point your DNS A record to the load balancer IP shown in terraform output.
+domain = ""
+# domain = "opendata.example.com"
