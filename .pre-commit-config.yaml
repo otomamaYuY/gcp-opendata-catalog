@@ -1,4 +1,14 @@
 repos:
+  # ドキュメント更新リマインダー（ブロックしない警告のみ）
+  - repo: local
+    hooks:
+      - id: check-docs-updated
+        name: Docs update check
+        entry: python scripts/check_docs.py
+        language: python
+        pass_filenames: false
+        always_run: true
+
   # 基本的なフォーマットと基本的なシークレットチェック（秘密鍵・巨大ファイル等の混入防止）
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0

@@ -18,7 +18,24 @@
       "Bash(python -m ruff format --check .)",
       "Bash(python -m ruff check .)",
       "Bash(make test:*)",
-      "Bash(python -m ruff format . --check)"
+      "Bash(python -m ruff format . --check)",
+      "Bash(checkov -d infra --framework terraform)",
+      "Bash(python -m pytest app/tests/ -q)",
+      "Bash(python scripts/check_docs.py:*)",
+      "Bash(echo \"exit: $?\")"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python D:/dev-gcpideabr/scripts/check_docs.py"
+          }
+        ]
+      }
     ]
   }
 }
