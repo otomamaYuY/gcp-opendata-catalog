@@ -5,6 +5,7 @@ Pre-commit hook: warn if source files are staged but docs are not updated.
 Exits 0 (allow commit) always — this is a WARNING hook, not a blocker.
 Blocking would prevent hotfixes. The warning is surfaced in commit output.
 """
+
 import subprocess
 import sys
 
@@ -19,7 +20,13 @@ def get_staged_files() -> list[str]:
 
 
 SOURCE_EXTENSIONS = {".py", ".tf"}
-DOC_FILES = {"specs/todo.md", "README.md", "app/CLAUDE.md", "infra/CLAUDE.md", "CLAUDE.md"}
+DOC_FILES = {
+    "specs/todo.md",
+    "README.md",
+    "app/CLAUDE.md",
+    "infra/CLAUDE.md",
+    "CLAUDE.md",
+}
 
 
 def main() -> int:

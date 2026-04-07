@@ -43,6 +43,24 @@ rate_limit_threshold {
 ```
 Then: `make deploy-infra`
 
+## Terraform GCP Resource Quick Reference
+
+| Terraform Resource | GCP サービス |
+|--------------------|-------------|
+| `google_compute_security_policy` | Cloud Armor WAF |
+| `google_cloud_run_v2_service` | Cloud Run |
+| `google_compute_global_forwarding_rule` | LB フロントエンド |
+| `google_compute_backend_service` | LB バックエンド |
+| `google_compute_url_map` | URL ルーティング |
+| `google_compute_managed_ssl_certificate` | マネージド HTTPS 証明書 |
+| `google_compute_global_address` | 静的外部 IP |
+| `google_storage_bucket` | GCS バケット |
+
+**よくある属性ミス**:
+- Cloud Run ingress 制限: `ingress = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"` (v2 API)
+- Cloud Armor rate limit: `rate_limit_threshold` は `throttle` アクション内にネスト必須
+- GCS 公開防止: `public_access_prevention = "enforced"` (均一バケットレベルアクセスも必要)
+
 ## Checkov (IaC Security)
 `checkov` runs automatically on `git commit` and in CI.
 - Failures block the commit — fix the root cause, do not skip checks.

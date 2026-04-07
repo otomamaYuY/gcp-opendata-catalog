@@ -49,6 +49,20 @@ Before any task is complete, ALL of the following must pass:
 - `specs/plan.md` — Execution phases
 - `specs/todo.md` — **Update when any task is done**
 
+## Context Management
+- **Session start**: Read `specs/todo.md` Session Handoff section first. Read `spec.md`/`plan.md` only if tasks are unclear.
+- **Mid-session**: Run `/compact` after completing a milestone or when switching focus (e.g., infra→app).
+- **Session end**: Update `specs/todo.md` Session Handoff before `/clear`. The Stop hook will remind you.
+
+## Sub-agent Policy
+Use agents proactively — do not wait to be asked:
+- `code-reviewer`: after writing or modifying Python code
+- `security-reviewer`: before any `security.tf` change
+- `tdd-guide`: when adding new endpoints or service functions
+- `planner`: for multi-file changes spanning `infra/` and `app/`
+
+Sub-agents inherit all CLAUDE.md rules automatically.
+
 ## Sub-directory Guides
 - `app/CLAUDE.md` — FastAPI app conventions, test rules
-- `infra/CLAUDE.md` — Terraform ops, threat response playbook
+- `infra/CLAUDE.md` — Terraform ops, threat response playbook, GCP resource reference

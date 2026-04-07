@@ -34,3 +34,23 @@
 - [ ] 実データセットへの差し替え
 - [ ] GCS 署名付き URL によるセキュアダウンロード実装
 - [ ] カスタムドメイン設定
+
+## Session Handoff
+
+**Last session**: 2026-04-07
+
+### Completed this session
+- git init + 初期コミット
+- checkov (IaC セキュリティスキャン) 導入・全チェック通過
+- CLAUDE.md をサブディレクトリ構成に分割 (root 54行→69行、infra/、app/)
+- Stop Hook + pre-commit docs リマインダー実装
+- PostToolUse / PreToolUse / Stop hooks 実装 (Python)
+- settings.local.json permissions 整理
+- infra/CLAUDE.md: Terraform GCP リソース早見表追加
+
+### Next session should start with
+- `terraform init` + `terraform plan` で infra リソース確認
+- `make deploy-all` で実 GCP デプロイ
+
+### Blockers / Notes
+- GCP プロジェクト ID・請求アカウントの設定が未完了

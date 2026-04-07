@@ -2,30 +2,49 @@
   "permissions": {
     "allow": [
       "Bash(make format:*)",
-      "Bash(terraform fmt:*)",
-      "Bash(where.exe terraform:*)",
-      "Bash(pre-commit run:*)",
-      "Bash(npx prettier:*)",
-      "Bash(pip install:*)",
-      "Bash(python -m pytest tests/ -v)",
-      "Bash(python -m ruff format .)",
-      "Bash(python -m pytest tests/ -v --tb=short)",
-      "Bash(terraform version:*)",
-      "Bash(cmd /c \"where terraform\")",
-      "Bash(cmd:*)",
-      "Bash(powershell:*)",
-      "Bash(python -m pytest tests/ -q)",
-      "Bash(python -m ruff format --check .)",
-      "Bash(python -m ruff check .)",
       "Bash(make test:*)",
-      "Bash(python -m ruff format . --check)",
+      "Bash(make lint:*)",
+      "Bash(make dev-app:*)",
+      "Bash(make get-diff:*)",
+      "Bash(make deploy-all:*)",
+      "Bash(make verify-lb:*)",
+      "Bash(terraform fmt:*)",
+      "Bash(terraform version:*)",
+      "Bash(terraform plan:*)",
+      "Bash(terraform init:*)",
+      "Bash(pre-commit run:*)",
+      "Bash(pip install:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(python -m ruff:*)",
+      "Bash(python scripts/:*)",
       "Bash(checkov -d infra --framework terraform)",
-      "Bash(python -m pytest app/tests/ -q)",
-      "Bash(python scripts/check_docs.py:*)",
-      "Bash(echo \"exit: $?\")"
+      "Bash(where.exe terraform:*)",
+      "Bash(cmd /c \"where terraform\":*)"
     ]
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python D:/dev-gcpideabr/scripts/hook_pre_bash.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python D:/dev-gcpideabr/scripts/hook_post_edit.py"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "matcher": "",
@@ -33,6 +52,10 @@
           {
             "type": "command",
             "command": "python D:/dev-gcpideabr/scripts/check_docs.py"
+          },
+          {
+            "type": "command",
+            "command": "python D:/dev-gcpideabr/scripts/hook_session_resume.py"
           }
         ]
       }
