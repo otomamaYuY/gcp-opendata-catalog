@@ -10,30 +10,30 @@
 
 ## Features
 
-### 🚀 Serverless Architecture
+### Serverless Architecture
 - **Cloud Run** for stateless, auto-scaling app tier
 - **DB-less design**: In-memory JSON search eliminates database connection limits and cold-start penalties
 - **Cloud CDN**: Automatic caching for static responses
 - **Global Load Balancer**: Anycast IP, automatic failover, built-in DDoS mitigation
 
-### 🔒 Security-First Design
+### Security-First Design
 - **Cloud Armor WAF**: Rate limiting (100 req/min per IP), Log4Shell protection, malicious scanner blocking
 - **Threat Response via IaC**: Edit `infra/security.tf` → `make deploy-infra` to respond to attacks in minutes (no console clicking)
 - **Automatic compliance scanning**: `checkov` validates all Terraform against GCP/ISO 27001 policies
 - **Pre-commit hooks**: Detects hardcoded secrets, API keys, and GCP credentials before commit
 
-### 📚 AI-Driven Development
+### AI-Driven Development
 - **`.claude/` settings**: Full Claude Code integration for autonomous AI-assisted feature development
 - **Specification-Driven Development (SDD)**: `specs/` directory tracks requirements, plans, and progress
 - **Smart hooks**: PostToolUse (auto-test), PreToolUse (dangerous command blocking), Stop (session handoff)
 - **Product documentation sync**: `/sync-docs` skill auto-updates docs when code changes
 
-### 📖 Professional Documentation
+### Professional Documentation
 - **6 product documents**: Requirements, Architecture, API Spec (OpenAPI 3.1), Data Schema, Security, Operations
 - **Mapping index**: Cross-references between docs and code files
 - **Interactive skill**: `/sync-docs` keeps documentation synchronized with code changes
 
-### ✅ Quality Assurance
+### Quality Assurance
 - **100% test pass rate**: 30 pytest tests covering API endpoints, search logic, and UI
 - **Automated formatting**: ruff, terraform fmt, Prettier (via pre-commit)
 - **CI/CD pipeline**: GitHub Actions validates every push (Python + Terraform checks)
@@ -107,15 +107,15 @@ make verify-lb
 
 ## What's Included
 
-- ✅ FastAPI app with in-memory search (no database)
-- ✅ Terraform IaC for full GCP infrastructure
-- ✅ Cloud Armor WAF with threat-response playbook
-- ✅ 30 unit + integration tests (100% pass)
-- ✅ GitHub Actions CI/CD pipeline
-- ✅ 6 product documents (requirements, design, API, security, operations)
-- ✅ Claude Code integration for AI-assisted development
-- ✅ Pre-commit security hooks (gitleaks, detect-private-key, checkov)
-- ✅ Makefile with 10+ commands for dev, test, deploy, verify
+- FastAPI app with in-memory search (no database)
+- Terraform IaC for full GCP infrastructure
+- Cloud Armor WAF with threat-response playbook
+- 30 unit + integration tests (100% pass)
+- GitHub Actions CI/CD pipeline
+- 6 product documents (requirements, design, API, security, operations)
+- Claude Code integration for AI-assisted development
+- Pre-commit security hooks (gitleaks, detect-private-key, checkov)
+- Makefile with 10+ commands for dev, test, deploy, verify
 
 ---
 
@@ -197,4 +197,4 @@ This is an OSS template. Contributions are welcome!
 
 ---
 
-**Ready to deploy secure, scalable open data? Start with `make install-dev` → `make dev-app`! 🚀**
+Ready to deploy secure, scalable open data? Start with `make install-dev` and then `make dev-app`.
